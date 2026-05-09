@@ -1,0 +1,258 @@
+:root {
+    --bg: #0f1117;
+    --card: #1a1d27;
+    --accent: #4f8ef7;
+    --accent-hover: #3a7be0;
+    --muted: #8b8fa8;
+    --border: #2a2d3e;
+    --text: #e4e6f0;
+    --text-soft: #adb0c7;
+    --csv-bg: #1a1a2e;
+    --csv-border: #2e2e4a;
+    --pre-bg: #12131c;
+}
+ 
+* {
+    box-sizing: border-box;
+}
+ 
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 16px;
+}
+ 
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+ 
+header h1 {
+    margin: 0;
+    font-size: 20px;
+    color: var(--text);
+}
+ 
+.lead {
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 13px;
+}
+ 
+.main {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+ 
+.panel {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border);
+}
+ 
+.panel h2 {
+    color: var(--text);
+    margin-top: 0;
+}
+ 
+.panel.wide {
+    grid-column: 1 / -1;
+}
+ 
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+ 
+input[type="text"],
+input[type="datetime-local"],
+input[type="number"],
+input[type="date"] {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    margin-top: 6px;
+    background: #12131c;
+    color: var(--text);
+}
+ 
+input[type="text"]::placeholder {
+    color: var(--muted);
+}
+ 
+input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+ 
+.actions {
+    margin-top: 8px;
+}
+ 
+.btn {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    margin-right: 6px;
+    transition: background 0.2s;
+}
+ 
+.btn:hover {
+    background: var(--accent-hover);
+}
+ 
+.btn.outline {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+ 
+.btn.outline:hover {
+    background: rgba(79, 142, 247, 0.1);
+}
+ 
+.btn.primary {
+    background: #2d6fd4;
+}
+ 
+.btn.primary:hover {
+    background: #245bb5;
+}
+ 
+.tables {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+ 
+.tableCard {
+    width: 160px;
+    background: #12131c;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+}
+ 
+.tableCard img {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+ 
+.tableNme {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+}
+ 
+.tableDesc {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+ 
+.report-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: flex-end;
+    margin-bottom: 8px;
+}
+ 
+.report-controls label {
+    margin-bottom: 0;
+}
+ 
+.reportArea {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+ 
+.report-card {
+    padding: 10px;
+    background: #12131c;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 14px;
+}
+ 
+.report-card h4 {
+    margin: 0 0 6px 0;
+    color: var(--text);
+}
+ 
+.report-card p {
+    margin: 4px 0;
+    color: var(--text-soft);
+}
+ 
+.csvPreview {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--csv-bg);
+    border: 1px solid var(--csv-border);
+}
+ 
+.csv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+ 
+.csv-list {
+    max-height: 320px;
+    overflow: auto;
+}
+ 
+.csv-list h3,
+.csv-text h3 {
+    color: var(--text);
+}
+ 
+.csv-text pre {
+    max-height: 320px;
+    overflow: auto;
+    background: var(--pre-bg);
+    color: var(--text-soft);
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+ 
+.hidden {
+    display: none;
+}
+ 
+footer small {
+    color: var(--muted);
+}
+ 
+/* Responsive */
+@media (max-width: 820px) {
+    .main {
+        grid-template-columns: 1fr;
+    }
+ 
+    .csv-grid {
+        grid-template-columns: 1fr;
+    }
+}
